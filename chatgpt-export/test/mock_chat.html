@@ -1,0 +1,7 @@
+<!doctype html><html><body style="margin:0"><main><div id="sc" style="height:700px;overflow-y:auto"><div id="in" style="position:relative"></div></div></main>
+<script>
+const N=300,H=180,sc=document.getElementById('sc'),inn=document.getElementById('in');inn.style.height=N*H+'px';
+function render(){const a=Math.max(0,Math.floor(sc.scrollTop/H)-2),b=Math.min(N,a+9);inn.innerHTML='';for(let i=a;i<b;i++){const art=document.createElement('article');art.style.cssText='position:absolute;left:0;right:0;height:'+H+'px;top:'+i*H+'px';
+art.innerHTML='<div data-message-author-role="'+(i%2?'assistant':'user')+'" data-message-id="m'+i+'"><p>Message '+i+' line one</p><p>line two <span class="katex"><span class="katex-mathml"><math><semantics><annotation encoding="application/x-tex">x_{'+i+'}^2</annotation></semantics></math></span><span class="katex-html">x2junk</span></span></p></div>';inn.appendChild(art)}}
+sc.addEventListener('scroll',render);sc.scrollTop=N*H;render();
+</script></body></html>
